@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nina Zepcan</title>
+  <link rel="stylesheet" href="colors.css">
+</head>
+<body>
+<div class="wrap">
+
+  <!-- home page -->
+  <header class="hero">
+    <h1>Nina Zepcan</h1>
+    <p>insert blurb from cv here</p>
+  </header>
+
+  <!-- global navigation -->
+  <nav id="nav">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#awards">Awards</a>
+    <a href="#projects">Projects</a>
+  </nav>
+
+  <main>
+    <!-- about -->
+    <section class="page" id="about">
+      <h2>About</h2>
+      <p>Her body tea.</p>
+    </section>
+
+    <!-- experience -->
+    <section class="page" id="experience">
+      <h2>Experience</h2>
+      <div class="item">
+        <h3>AI & Data Governance Intern · Bombardier</h3>
+        <div class="meta">Sept 2026 to Present</div>
+        <p>poopy</p>
+      </div>
+    </section>
+
+    <!-- awards -->
+    <section class="page" id="awards">
+      <h2>Awards</h2>
+      <div class="item">
+        <h3>McCall MacBain Scholar</h3>
+        <div class="meta">McCall MacBain Scholarships at McGill · 2025</div>
+        <p>poopy</p>
+      </div>
+    </section>
+
+    <!-- projects -->
+    <section class="page" id="projects">
+      <h2>Projects</h2>
+      <div class="item">
+        <h3>Building 21 x MILA 'BLUE' Fellow</h3>
+        <div class="meta">Research Fellowship</div>
+        <p>Project details <a href="https://www.building21.ca/scholars/nina-zepcan">Read more →</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="mailto:you@example.com">nzpcbusiness@gmail.com</a> ·
+    <a href="https://www.linkedin.com/in/nina-zepcan-3b46b8239/">LinkedIn</a> ·
+    <a href="https://substack.com/@ninazepcan">SubStack</a>
+  </footer>
+</div>
+
+<script>
+  const pages = [...document.querySelectorAll('.page')];
+  const links = [...document.querySelectorAll('#nav a')];
+
+  function show() {
+    const id = (location.hash || '#about').slice(1);
+    const target = pages.some(p => p.id === id) ? id : 'about';
+    pages.forEach(p => p.classList.toggle('active', p.id === target));
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + target));
+  }
+  window.addEventListener('hashchange', show);
+  show();
+</script>
+</body>
+</html>

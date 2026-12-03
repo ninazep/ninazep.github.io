@@ -1,0 +1,108 @@
+/* ===== Theme: change colors and fonts here ===== */
+:root {
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --text: #1d1d1b;
+  --muted: #6b6b66;
+  --accent: #2f5d50;
+  --border: #e4e2dc;
+
+  --font-body: Georgia, "Times New Roman", serif;
+  --font-ui: system-ui, sans-serif;
+}
+
+/* Dark mode (applies automatically if the visitor's device uses it) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151614;
+    --surface: #1d1f1c;
+    --text: #ecebe6;
+    --muted: #9a9a93;
+    --accent: #7fc4ae;
+    --border: #2c2e2a;
+  }
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ===== Home / hero ===== */
+.hero { padding: 4rem 0 2rem; }
+.hero h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0 0 .25rem; }
+.hero p { color: var(--muted); font-size: 1.15rem; margin: 0; max-width: 34rem; }
+
+/* ===== Navigation ===== */
+nav {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+  margin: 2rem 0 1.5rem;
+  padding-bottom: .75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+nav a {
+  font-family: var(--font-ui);
+  font-size: .95rem;
+  text-decoration: none;
+  color: var(--muted);
+  padding: .4rem .9rem;
+  border-radius: 999px;
+}
+
+nav a:hover { color: var(--text); }
+nav a.active { background: var(--accent); color: var(--bg); }
+
+/* ===== Embedded pages ===== */
+.page { display: none; }
+.page.active { display: block; animation: fade .25s ease; }
+.page h2 { margin-top: 0; }
+
+@keyframes fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ===== Cards (experience, awards, projects) ===== */
+.item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.item h3 { margin: 0; font-size: 1.1rem; }
+.item p { margin: 0; }
+.item a { color: var(--accent); }
+
+.meta {
+  font-family: var(--font-ui);
+  font-size: .85rem;
+  color: var(--muted);
+  margin: .15rem 0 .5rem;
+}
+
+/* ===== Footer ===== */
+footer {
+  font-family: var(--font-ui);
+  font-size: .85rem;
+  color: var(--muted);
+  padding: 3rem 0;
+}
+
+footer a { color: var(--accent); }
