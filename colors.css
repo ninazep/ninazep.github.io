@@ -9,9 +9,9 @@
 
   /* card text colors */
   --card-title: #F5BFF8;
-  --card-text: #ffffff;
-  --card-meta: #ffd1e8;
-  --card-link: #ffffff;
+  --card-text: #FFFFFF;
+  --card-meta: #FFD1E8;
+  --card-link: #FFFFFF;
 
   /* footer bubble colors */
   --bubble-bg: #F5BFF8;
@@ -25,20 +25,20 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #151614;
-    --surface: #1d1f1c;
-    --text: #ecebe6;
-    --muted: #9a9a93;
-    --accent: #7fc4ae;
-    --border: #2c2e2a;
-    --bg: #1d1f1c;
+    --surface: #1D1F1C;
+    --text: #ECEBE6;
+    --muted: #9A9A93;
+    --accent: #7FC4AE;
+    --border: #2C2E2A;
+    --bg: #1D1F1C;
 
     --card-title: #F5BFF8;
-    --card-text: #ecebe6;
-    --card-meta: #9a9a93;
-    --card-link: #7fc4ae;
+    --card-text: #ECEBE6;
+    --card-meta: #9A9A93;
+    --card-link: #7FC4AE;
 
-    --bubble-bg: #7fc4ae;
-    --bubble-text: #1d1f1c;
+    --bubble-bg: #7FC4AE;
+    --bubble-text: #1D1F1C;
   }
 }
 
@@ -102,7 +102,7 @@ nav a {
 nav a:hover { color: var(--text); }
 nav a.active { background: var(--accent); color: var(--bg); }
 
-/* ===== Embedded pages ===== */
+/* ===== embedded pages ===== */
 .page { display: none; }
 .page.active { display: block; animation: fade .25s ease; }
 .page h2 { margin-top: 0; }
@@ -112,7 +112,7 @@ nav a.active { background: var(--accent); color: var(--bg); }
   to   { opacity: 1; transform: none; }
 }
 
-/* ===== Cards (experience, awards, projects) ===== */
+/* ===== cards (experience, awards, projects) ===== */
 .item {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -144,7 +144,7 @@ nav a.active { background: var(--accent); color: var(--bg); }
   margin: .15rem 0 .5rem;
 }
 
-/* ===== Footer ===== */
+/* ===== footer ===== */
 footer {
   font-family: var(--font-ui);
   font-size: .85rem;
