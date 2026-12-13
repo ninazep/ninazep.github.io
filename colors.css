@@ -8,7 +8,7 @@
   --bg: #82005D;       /* added: used by the active nav tab */
 
   /* card text colors */
-  --card-title: #F5BFF8;
+  --card-title:#F5BFF8;
   --card-text: #FFFFFF;
   --card-meta: #FFD1E8;
   --card-link: #FFFFFF;
@@ -32,13 +32,13 @@
     --border: #2C2E2A;
     --bg: #1D1F1C;
 
-    --card-title: #F5BFF8;
+    --card-title:#F5BFF8;
     --card-text: #ECEBE6;
     --card-meta: #9A9A93;
     --card-link: #7FC4AE;
 
-    --bubble-bg: #7FC4AE;
-    --bubble-text: #1D1F1C;
+    --bubble-bg:#7FC4AE;
+    --bubble-text:#1D1F1C;
   }
 }
 
@@ -48,8 +48,8 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: #F5BFF8FF;   /* replace with the color from your image */
-  background-image: url("Final/knot_clumsy_logo_pink-no-writing.png");
+  background-color:#F5BFF8FF;   /* replace with the color from your image */
+  background-image: url("Final/experience_logo.png");
   background-repeat: no-repeat;
   background-position: bottom right;
   background-size: contain;      /* shows the whole logo, no cropping */
@@ -119,6 +119,9 @@ nav a.active { background: var(--accent); color: var(--bg); }
   border-radius: 10px;
   padding: 1rem 1.25rem;
   margin-bottom: 1rem;
+
+  width: fit-content;   /* card hugs its text */
+  max-width: 100%;      /* but never overflows the page */
 }
 
 .item h3 {
@@ -142,6 +145,111 @@ nav a.active { background: var(--accent); color: var(--bg); }
   font-size: .85rem;
   color: var(--card-meta);       /* date / subtitle line */
   margin: .15rem 0 .5rem;
+}
+
+/* ===== accordian (about) ===== */
+.accordion summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.accordion summary h3 {
+  margin: 0;
+}
+
+/* custom arrow */
+.accordion summary::after {
+  content: "+";
+  font-size: 1.25rem;
+  transition: transform 0.2s ease;
+}
+
+.accordion[open] summary::after {
+  content: "–";
+}
+
+.accordion-body p {
+  margin: 0 0 0.75rem;   /* space below each paragraph */
+}
+
+.accordion-body p:last-child {
+  margin-bottom: 0;      /* no extra space at the bottom */
+}
+
+.accordion {
+  width: fit-content;      /* hugs the content */
+  min-width: 220px;        /* optional: keeps it from getting too tiny */
+  max-width: 100%;
+}
+
+.item.offset {
+  margin-left: 4rem;
+  max-width: calc(100% - 4rem);   /* match the margin so it can't overflow */
+}
+
+.item.offset-2 {
+  margin-left: 8rem;
+  max-width: calc(100% - 4rem);   /* match the margin so it can't overflow */
+}
+
+.about-image {
+  display: block;
+  width: 100%;
+  max-width: 600px;     /* adjust to taste */
+  height: auto;         /* keeps the proportions */
+  border-radius: 10px;
+  margin-top: 1.5rem;
+}
+
+.about-image-1 {
+  display: block;
+  width: 100%;
+  max-width: 600px;     /* adjust to taste */
+  height: auto;         /* keeps the proportions */
+  border-radius: 10px;
+  margin-top: 1.5rem;
+}
+
+.media {
+  position: relative;          /* lets the overlay sit on top of the media */
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 1.5rem;
+  border-radius: 10px;
+  overflow: hidden;            /* clips the overlay to the rounded corners */
+}
+
+.media img,
+.media video {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+}
+
+.media-overlay {
+  position: absolute;
+  inset: 0;                    /* stretches to cover the whole image/video */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.media:hover .media-overlay {
+  opacity: 1;
+}
+
+.media-overlay p {
+  margin: 0;
+  color: #fff;                 /* overrides the card text colour if the media is inside .item */
 }
 
 /* ===== footer ===== */
