@@ -252,6 +252,93 @@ nav a.active { background: var(--accent); color: var(--bg); }
   color: #fff;                 /* overrides the card text colour if the media is inside .item */
 }
 
+/* ===== carousel ===== */
+.carousel {
+  position: relative;          /* anchors the arrow buttons */
+  width: 600px;
+  max-width: 100%;
+  margin-top: 1rem;
+}
+
+.carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;   /* slides snap into place */
+  scroll-behavior: smooth;
+  scrollbar-width: none;           /* hide scrollbar (Firefox) */
+  border-radius: 10px;
+}
+.carousel-track::-webkit-scrollbar { display: none; }  /* hide scrollbar (Chrome/Safari) */
+
+/* each slide fills the track */
+.carousel .media {
+  flex: 0 0 100%;
+  width: 100%;
+  margin-top: 0;
+  border-radius: 0;
+  scroll-snap-align: start;
+}
+
+.carousel .media img {
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 16 / 9;            /* same height for every slide */
+  object-fit: cover;
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;                      /* sits above the hover overlay */
+  width: 2.25rem;
+  height: 2.25rem;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.carousel-btn:hover { background: rgba(0, 0, 0, 0.8); }
+.carousel-btn.prev { left: .5rem; }
+.carousel-btn.next { right: .5rem; }
+
+.item > .video-slide {
+  width: 100%;          /* fill the card, overriding fit-content from .media */
+  max-width: none;      /* remove any size cap */
+  margin-top: 1rem;
+}
+
+.item > .video-slide iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9; /* keeps the height proportional */
+  border: 0;
+}
+
+.item > .video-slide iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9; /* keeps the height proportional */
+  border: 0;
+}
+.item > .video-slide {
+  position: relative;
+  aspect-ratio: 16 / 9;     /* the frame shape you want */
+  overflow: hidden;
+}
+
+.item > .video-slide iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%) scale(2.0);  /* raise until the bars disappear */
+}
+
 /* ===== footer ===== */
 footer {
   font-family: var(--font-ui);
