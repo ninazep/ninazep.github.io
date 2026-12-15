@@ -1,3 +1,41 @@
+/* =====================================================================
+   CLASS GUIDE: the kinds of classes used in this stylesheet
+   ---------------------------------------------------------------------
+   1. LAYOUT classes: control the page structure and spacing.
+      .wrap, .hero, .page, .nav-links
+      
+      they place things on the page. they carry little decoration.
+
+   2. COMPONENT classes: a self-contained, reusable "thing".
+      .item (a card), .media (image/video with caption), .carousel,
+      .accordion. 
+      
+      a component can be dropped anywhere and looks the same.
+      components get a plain, descriptive noun as a name.
+
+   3. PART classes: pieces that only make sense INSIDE a component.
+      .media-overlay, .carousel-viewport, .carousel-track, .carousel-btn,
+      .carousel-nav, .accordion-body.
+      
+      named "component-part" so you can tell at a glance who they belong to.
+
+   4. MODIFIER classes: a small tweak to a component, added alongside it.
+      .offset, .offset-2, .prev, .next, .video-slide, .nav-1/.nav-2/.nav-3
+      
+      used like class="item offset": still an .item, just shifted over.
+      
+      that avoids copying a whole new card style for one small change.
+
+   5. UTILITY / helper classes: do one small job, such as .meta
+      (small subtitle text).
+
+   WHY classes? Classes can be reused any number of times, and they're easy to override.
+
+   please note: anywhere where there is a note with 'CROSS-BROWSER' is a consideration
+   put forth by claude.ai because i reaized my website looked different on chrome v. safarai
+   upon first inital push/pull requests.  
+   ===================================================================== */
+
 /* ===== theme ===== */
 :root {
   color-scheme: light;               /* CROSS-BROWSER: Chrome themes scrollbars/form controls to match */
@@ -7,7 +45,7 @@
   --muted: #82005D;                  /* for things like the '+' on dropdown */
   --accent: #40ff40;                 /* for activated buttons & footer */
   --bg: #82005D;                     /* background */
-  --border: rgba(255, 255, 255, .25);/* FIX: was only defined in dark mode, so light mode had no borders */
+  --border: rgba(255, 255, 255, .25);/* boarders around things like nav bar */
   --page-bg: #F5BFF8;                /* page background (matches the logo background) */
 
   /* card text colors */
@@ -24,12 +62,12 @@
   --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;  /* CROSS-BROWSER: explicit fallbacks */
 }
 
-/* Dark mode (applies automatically if the visitor's device uses it) */
+/* dark mode (applies automatically if the visitor's device uses it) */
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
 
-    --page-bg: #1D1F1C;              /* FIX: page background now follows dark mode */
+    --page-bg: #1D1F1C;            
     --bg: #1D1F1C;
     --surface: #1D1F1C;
     --text: #ECEBE6;
@@ -174,7 +212,9 @@ nav a.active { background: var(--accent); color: var(--bg); }
   to   { opacity: 1; transform: none; }
 }
 
-/* ===== cards (experience, awards, projects) ===== */
+/* ===== cards (experience, awards, projects) =====
+   .item is the main COMPONENT class i.e., a coloured "card". It's used for jobs, awards, project cards and the accordions. 
+   one class means every card looks consistent, and a change here updates all of them. */
 .item {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -426,7 +466,6 @@ nav a.active { background: var(--accent); color: var(--bg); }
 }
 
 /* ===== video stuff ===== */
-/* merged: this was split across several duplicate blocks */
 .item > .video-slide {
   position: relative;
   width: 100%;                       /* fill the card, overriding fit-content from .media */

@@ -1,4 +1,21 @@
 <!DOCTYPE html>
+<!--
+  CLASS KEY
+
+  In the HTML, the class="xxx" attribute is how an element asks for styles
+  from the stylesheet. 
+
+    LAYOUT     wrap, hero, page, nav-links
+    COMPONENT  item (card), media, carousel, accordion
+    PART       media-overlay, carousel-viewport, carousel-track,
+               carousel-nav, carousel-btn, accordion-body
+    MODIFIER   offset, offset-2, prev, next, video-slide, nav-1/2/3
+               (written NEXT TO a component class, e.g. class="item offset")
+    UTILITY    meta (small subtitle text)
+
+  id="" is different: an id is unique on the page. ids are used for
+  jumping to sections (href="#about") and for the script to find things.
+-->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,18 +24,18 @@
 </head>
 
 <body>
-    <div class="wrap">
+    <div class="wrap"> <!-- LAYOUT class "wrap": the centred column that holds the whole site -->
 
 <!-- home page -->
-<header class="hero">
+<header class="hero"> <!-- LAYOUT class "hero": the intro block at the top -->
     <h1>Nina Zepcan</h1>
     <p><small>Nina is a high-spirited individual, driven by a strong curiosity for learning.</small></p>
     <p><small>She displays a remarkable sense of self, versatile communication skills, and is well-equipped with to tackle complex challenges. Her culturally and linguistically diverse background gifts her the interpersonal skills and confidence required to connect with a plethora of audiences, strategically placing her as vital to her community.</small></p>
 </header>
 
 <!-- global navigation -->
-<nav id="nav">
-  <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+<nav id="nav"> <!-- id="nav" lets the script find these links. the nav tag itself is styled directly. COMPONENT class "nav-toggle": the hamburger button. --> 
+  <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">☰</button> 
 
   <div class="nav-links" id="nav-links">
     <a href="#about">About</a>
@@ -31,12 +48,12 @@
 <main>
 
 <!-- about -->
-<section class="page" id="about">
+<section class="page" id="about"> <!-- LAYOUT class "page": every section with this class is hidden by default. the script adds the STATE class "active" to show just one at a time. -->
     <h2>About Me! </h2>
     <details class="accordion item">
         <summary><h3>Education</h3></summary>
         <div class="accordion-body">
-            <div class="meta">🇨🇦</div>
+            <div class="meta">🇨🇦</div> <!-- UTILITY class "meta": small subtitle text -->
             <p><strong>McGill University</strong></p>
             <p><i>Master of Information Studies (MISt), Sept 2025 – present</i><p>
             <p>• Specialization in Data Science, Knowledge Management (KM)</p>
@@ -44,7 +61,7 @@
             Operations on Social Media
             <p>• Supervisor: Prof. Benjamin Fung <a href="https://dmas.lab.mcgill.ca/fung/supervision.htm">Read more →</a></p>
 
-            <div class="meta">🇦🇺</div>
+            <div class="meta">🇦🇺</div> <!-- UTILITY class "meta": small subtitle text -->
             <p><strong>The University of Melbourne</strong></p>
             <p><i>Bachelor of Arts (BA), Mar 2021 – Jul 2024</i><p>
             <p>• Double major in Anthropology and Linguistics & Applied Linguistics</p>
@@ -56,10 +73,10 @@
       </div>
     </details>
 
-    <details class="accordion item offset">
+    <details class="accordion item offset"> <!-- MODIFIER class "offset": still a normal accordion card, but shifted right by 4rem to create cascading -->
   <summary><h3>Passions</h3></summary>
   <div class="accordion-body">
-    <div class="media">
+    <div class="media"> <!-- COMPONENT class "media": a picture with a caption that fades in on hover (or sits as a strip along the bottom on touchscreens) -->
         <img src="Final/knitting.png" alt="Screenshot of @knotclumy's landing page on Instagram">
         <div class="media-overlay"><p>@knotclumsy knitting is Nina's committment to making & shopping secondhand.</p></div>
     </div>
@@ -89,8 +106,8 @@
 <!-- experience -->
 <section class="page" id="experience">
     <h2>Experience</h2>
-    <h3>Canada</h3>
-    <div class="item">
+    <h3>Canada</h3> 
+    <div class="item"> <!-- COMPONENT class "item": a card. every job, award and project uses it, so they all look alike and can be restyled in one place. -->
         <h3>AI & Law Librarian, Nahum Gelber Law Library</h3>
         <div class="meta">Jan 2027 to Present</div>
         <p>• 3-month practicum experience to develop literacy modules and resources for Juris Doctor & 
@@ -167,7 +184,7 @@
     <p>That's the Way I Waggle, Forager Bee Communication as Information Organization</p>
     <p><small>Click anywhere on the image below to start the video...</small></p>
 
-    <div class="media video-slide">
+    <div class="media video-slide"> <!-- "media" is the COMPONENT and "video-slide" is a MODIFIER. together they mean "a media box that holds a video". the CSS gives it a 16:9 frame and scales the iframe so vimeo's black bars are cropped away. -->
       <iframe
         src="https://player.vimeo.com/video/1194456941"
         title="Describe the video"
@@ -180,7 +197,7 @@
 </div> <!-- end fellowships card -->
 
 <!-- card 2: publications -->
-<div class="item">
+<div class="item"> <!-- COMPONENT class "carousel". this part was very buggy, Claude was used to help debug with no JS-->
   <h3>Publications</h3>
   <div class="meta">My work has been featured in the following journals...</div>
 
@@ -267,7 +284,7 @@
 </section>
 
 <!-- footer stuff-->
-<footer>
+<footer> <!-- the footer tag is styled directly, since there's only one on the page. the links become the pill-shaped bubbles. -->
     <a href="mailto:you@example.com">nzpcbusiness@gmail.com</a>
     <a href="https://www.linkedin.com/in/nina-zepcan-3b46b8239/">LinkedIn</a>
     <a href="https://substack.com/@ninazepcan">SubStack</a>
