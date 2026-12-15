@@ -1,11 +1,10 @@
 /* ===== theme ===== */
 :root {
-  --bg: #94FEFF;
-  --surface: #BA1650;
-  --text: #82005D;
-  --muted: #82005D;
-  --accent: #40ff40ff;
-  --bg: #82005D;       /* added: used by the active nav tab */
+  --surface: #BA1650; /* background bubble colour */
+  --text: #82005D; /* main text colour */
+  --muted: #82005D; /* for things like the '+' on dropdown */
+  --accent: #40ff40ff; /* for activated buttons & footer */
+  --bg: #82005D; /* background */
 
   /* card text colors */
   --card-title:#F5BFF8;
@@ -48,7 +47,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background-color:#F5BFF8FF;   /* replace with the color from your image */
+  background-color:#F5BFF8FF;   /* so the rest of the background matches the logo background */
   background-image: url("Final/experience_logo.png");
   background-repeat: no-repeat;
   background-position: bottom right;
@@ -102,6 +101,47 @@ nav a {
 nav a:hover { color: var(--text); }
 nav a.active { background: var(--accent); color: var(--bg); }
 
+.nav-toggle {
+  display: none;               /* hidden hamburger on desktop */
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: .35rem .7rem;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: inherit;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+  .nav-toggle { display: block; }
+
+  .nav-links {
+    display: none;             /* collapsed by default */
+    flex-direction: column;
+    gap: 0;
+    margin-top: .5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .nav-links.open { display: flex; }
+
+  .nav-links a {
+    padding: .75rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-links a:last-child { border-bottom: none; }
+}
+
 /* ===== embedded pages ===== */
 .page { display: none; }
 .page.active { display: block; animation: fade .25s ease; }
@@ -133,7 +173,7 @@ nav a.active { background: var(--accent); color: var(--bg); }
 .item p {
   margin: 0;
   color: var(--card-text);       /* card description */
-  font-family: var(--font-ui);   /* optional: delete this line to keep the serif font */
+  font-family: var(--font-ui);   /* card font */
 }
 
 .item a {
@@ -143,7 +183,7 @@ nav a.active { background: var(--accent); color: var(--bg); }
 .meta {
   font-family: var(--font-ui);
   font-size: .85rem;
-  color: var(--card-meta);       /* date / subtitle line */
+  color: var(--card-meta);       /* subtitle line */
   margin: .15rem 0 .5rem;
 }
 
@@ -180,7 +220,7 @@ nav a.active { background: var(--accent); color: var(--bg); }
 
 .accordion {
   width: fit-content;      /* hugs the content */
-  min-width: 220px;        /* optional: keeps it from getting too tiny */
+  min-width: 220px;        /* keeps it from getting too tiny */
   max-width: 100%;
 }
 
@@ -197,8 +237,8 @@ nav a.active { background: var(--accent); color: var(--bg); }
 .about-image {
   display: block;
   width: 100%;
-  max-width: 600px;     /* adjust to taste */
-  height: auto;         /* keeps the proportions */
+  max-width: 600px;     /* adjustable */
+  height: auto;         /* keeps proportions */
   border-radius: 10px;
   margin-top: 1.5rem;
 }
@@ -206,8 +246,8 @@ nav a.active { background: var(--accent); color: var(--bg); }
 .about-image-1 {
   display: block;
   width: 100%;
-  max-width: 600px;     /* adjust to taste */
-  height: auto;         /* keeps the proportions */
+  max-width: 600px;     /* adjustable */
+  height: auto;         /* keeps proportions */
   border-radius: 10px;
   margin-top: 1.5rem;
 }
@@ -254,57 +294,83 @@ nav a.active { background: var(--accent); color: var(--bg); }
 
 /* ===== carousel ===== */
 .carousel {
-  position: relative;          /* anchors the arrow buttons */
+  position: relative;              /* anchors the arrow buttons */
   width: 600px;
   max-width: 100%;
   margin-top: 1rem;
 }
+.carousel > input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.carousel-viewport {
+  overflow: hidden;
+  border-radius: 10px;
+}
 
 .carousel-track {
   display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;   /* slides snap into place */
-  scroll-behavior: smooth;
-  scrollbar-width: none;           /* hide scrollbar (Firefox) */
-  border-radius: 10px;
+  transition: transform 0.4s ease;
 }
-.carousel-track::-webkit-scrollbar { display: none; }  /* hide scrollbar (Chrome/Safari) */
 
-/* each slide fills the track */
+/* each slide fills the viewport */
 .carousel .media {
   flex: 0 0 100%;
   width: 100%;
   margin-top: 0;
   border-radius: 0;
-  scroll-snap-align: start;
 }
 
 .carousel .media img {
   width: 100%;
   max-width: none;
-  aspect-ratio: 16 / 9;            /* same height for every slide */
+  aspect-ratio: 16 / 9;
   object-fit: cover;
 }
 
+/* slide position follows whichever is checked */
+.carousel > input:nth-of-type(2):checked ~ .carousel-viewport .carousel-track { transform: translateX(-100%); }
+.carousel > input:nth-of-type(3):checked ~ .carousel-viewport .carousel-track { transform: translateX(-200%); }
+
+/* only show the arrows that belong to the current slide */
+.carousel-nav { display: none; }
+.carousel > input:nth-of-type(1):checked ~ .nav-1,
+.carousel > input:nth-of-type(2):checked ~ .nav-2,
+.carousel > input:nth-of-type(3):checked ~ .nav-3 { display: contents; }
+
+/* arrows */
 .carousel-btn {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
   z-index: 2;                      /* sits above the hover overlay */
+  display: grid;
+  place-items: center;
   width: 2.25rem;
   height: 2.25rem;
-  border: none;
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.55);
   color: #fff;
   font-size: 1.4rem;
   line-height: 1;
   cursor: pointer;
+  user-select: none;
 }
 .carousel-btn:hover { background: rgba(0, 0, 0, 0.8); }
 .carousel-btn.prev { left: .5rem; }
 .carousel-btn.next { right: .5rem; }
 
+/* visible focus ring for keyboard users */
+.carousel > input:focus-visible ~ .carousel-viewport {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ===== video stuff ===== */
 .item > .video-slide {
   width: 100%;          /* fill the card, overriding fit-content from .media */
   max-width: none;      /* remove any size cap */
@@ -355,7 +421,7 @@ footer a {
   background: var(--accent);
   text-decoration: none;
   padding: .4rem .9rem;
-  border-radius: 999px;   /* makes the bubble shape */
+  border-radius: 999px;   /* makes bubble shape */
   transition: transform .15s ease, opacity .15s ease;
 }
 
