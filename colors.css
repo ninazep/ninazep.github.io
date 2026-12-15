@@ -1,13 +1,17 @@
 /* ===== theme ===== */
 :root {
-  --surface: #BA1650; /* background bubble colour */
-  --text: #82005D; /* main text colour */
-  --muted: #82005D; /* for things like the '+' on dropdown */
-  --accent: #40ff40ff; /* for activated buttons & footer */
-  --bg: #82005D; /* background */
+  color-scheme: light;               /* CROSS-BROWSER: Chrome themes scrollbars/form controls to match */
+
+  --surface: #BA1650;                /* background bubble colour */
+  --text: #82005D;                   /* main text colour */
+  --muted: #82005D;                  /* for things like the '+' on dropdown */
+  --accent: #40ff40;                 /* for activated buttons & footer */
+  --bg: #82005D;                     /* background */
+  --border: rgba(255, 255, 255, .25);/* FIX: was only defined in dark mode, so light mode had no borders */
+  --page-bg: #F5BFF8;                /* page background (matches the logo background) */
 
   /* card text colors */
-  --card-title:#F5BFF8;
+  --card-title: #F5BFF8;
   --card-text: #FFFFFF;
   --card-meta: #FFD1E8;
   --card-link: #FFFFFF;
@@ -17,45 +21,60 @@
   --bubble-text: #82005D;
 
   --font-body: Georgia, "Times New Roman", serif;
-  --font-ui: system-ui, sans-serif;
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;  /* CROSS-BROWSER: explicit fallbacks */
 }
 
 /* Dark mode (applies automatically if the visitor's device uses it) */
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #151614;
+    color-scheme: dark;
+
+    --page-bg: #1D1F1C;              /* FIX: page background now follows dark mode */
+    --bg: #1D1F1C;
     --surface: #1D1F1C;
     --text: #ECEBE6;
     --muted: #9A9A93;
     --accent: #7FC4AE;
     --border: #2C2E2A;
-    --bg: #1D1F1C;
 
-    --card-title:#F5BFF8;
+    --card-title: #F5BFF8;
     --card-text: #ECEBE6;
     --card-meta: #9A9A93;
     --card-link: #7FC4AE;
 
-    --bubble-bg:#7FC4AE;
-    --bubble-text:#1D1F1C;
+    --bubble-bg: #7FC4AE;
+    --bubble-text: #1D1F1C;
   }
 }
 
 /* ===== base ===== */
 * { box-sizing: border-box; }
 
+html {
+  -webkit-text-size-adjust: 100%;    /* CROSS-BROWSER: stops mobile browsers inflating text */
+  text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
-  background-color:#F5BFF8FF;   /* so the rest of the background matches the logo background */
-  background-image: url("Final/experience_logo.png");
-  background-repeat: no-repeat;
-  background-position: bottom right;
-  background-size: contain;      /* shows the whole logo, no cropping */
-  background-attachment: fixed;
+  min-height: 100dvh;                /* CROSS-BROWSER: accounts for mobile address bars */
+  background-color: var(--page-bg);
   color: var(--text);
   font-family: var(--font-body);
   line-height: 1.6;
+  -webkit-tap-highlight-color: transparent;  /* CROSS-BROWSER: no grey flash when tapping labels/buttons */
+}
+
+/* CROSS-BROWSER: replaces background-attachment: fixed, which iOS Safari ignores
+   and which can size differently from Chrome. Works the same everywhere. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("Final/experience_logo.png") no-repeat bottom right / contain;
+  pointer-events: none;
 }
 
 .bottom-image {
@@ -102,11 +121,14 @@ nav a:hover { color: var(--text); }
 nav a.active { background: var(--accent); color: var(--bg); }
 
 .nav-toggle {
-  display: none;               /* hidden hamburger on desktop */
+  display: none;                     /* hidden hamburger on desktop */
+  -webkit-appearance: none;          /* CROSS-BROWSER: removes native button styling */
+  appearance: none;
   background: none;
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: .35rem .7rem;
+  font-family: inherit;              /* CROSS-BROWSER: buttons don't inherit fonts by default */
   font-size: 1.4rem;
   line-height: 1;
   color: inherit;
@@ -123,7 +145,7 @@ nav a.active { background: var(--accent); color: var(--bg); }
   .nav-toggle { display: block; }
 
   .nav-links {
-    display: none;             /* collapsed by default */
+    display: none;                   /* collapsed by default */
     flex-direction: column;
     gap: 0;
     margin-top: .5rem;
@@ -160,40 +182,51 @@ nav a.active { background: var(--accent); color: var(--bg); }
   padding: 1rem 1.25rem;
   margin-bottom: 1rem;
 
-  width: fit-content;   /* card hugs its text */
-  max-width: 100%;      /* but never overflows the page */
+  width: fit-content;                /* card hugs its text */
+  max-width: 100%;                   /* but never overflows the page */
 }
 
 .item h3 {
   margin: 0;
   font-size: 1.1rem;
-  color: var(--card-title);      /* card title */
+  color: var(--card-title);          /* card title */
 }
 
 .item p {
   margin: 0;
-  color: var(--card-text);       /* card description */
-  font-family: var(--font-ui);   /* card font */
+  color: var(--card-text);           /* card description */
+  font-family: var(--font-ui);       /* card font */
 }
 
 .item a {
-  color: var(--card-link);       /* links inside cards, like "Read more →" */
+  color: var(--card-link);           /* links inside cards, like "Read more →" */
 }
 
 .meta {
   font-family: var(--font-ui);
   font-size: .85rem;
-  color: var(--card-meta);       /* subtitle line */
+  color: var(--card-meta);           /* subtitle line */
   margin: .15rem 0 .5rem;
 }
 
-/* ===== accordian (about) ===== */
+/* ===== accordion (about) ===== */
+.accordion {
+  width: fit-content;                /* hugs the content */
+  min-width: 220px;                  /* keeps it from getting too tiny */
+  max-width: 100%;
+}
+
 .accordion summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
   cursor: pointer;
+  list-style: none;                  /* CROSS-BROWSER: hides the native triangle (Chrome/Firefox) */
 }
+
+.accordion summary::-webkit-details-marker { display: none; }  /* CROSS-BROWSER: Safari + older Chrome */
+.accordion summary::marker { content: ""; }
 
 .accordion summary h3 {
   margin: 0;
@@ -211,54 +244,49 @@ nav a.active { background: var(--accent); color: var(--bg); }
 }
 
 .accordion-body p {
-  margin: 0 0 0.75rem;   /* space below each paragraph */
+  margin: 0 0 0.75rem;               /* space below each paragraph */
 }
 
 .accordion-body p:last-child {
-  margin-bottom: 0;      /* no extra space at the bottom */
-}
-
-.accordion {
-  width: fit-content;      /* hugs the content */
-  min-width: 220px;        /* keeps it from getting too tiny */
-  max-width: 100%;
+  margin-bottom: 0;                  /* no extra space at the bottom */
 }
 
 .item.offset {
   margin-left: 4rem;
-  max-width: calc(100% - 4rem);   /* match the margin so it can't overflow */
+  max-width: calc(100% - 4rem);      /* match the margin so it can't overflow */
 }
 
 .item.offset-2 {
   margin-left: 8rem;
-  max-width: calc(100% - 4rem);   /* match the margin so it can't overflow */
+  max-width: calc(100% - 8rem);      /* FIX: was 4rem, which overflowed on narrow screens */
 }
 
-.about-image {
-  display: block;
-  width: 100%;
-  max-width: 600px;     /* adjustable */
-  height: auto;         /* keeps proportions */
-  border-radius: 10px;
-  margin-top: 1.5rem;
+@media (max-width: 600px) {
+  /* FIX: shrink the staggered offsets on phones so cards stay readable */
+  .item.offset   { margin-left: 1.5rem; max-width: calc(100% - 1.5rem); }
+  .item.offset-2 { margin-left: 3rem;   max-width: calc(100% - 3rem); }
 }
 
+/* merged: .about-image and .about-image-1 were identical */
+.about-image,
 .about-image-1 {
   display: block;
   width: 100%;
-  max-width: 600px;     /* adjustable */
-  height: auto;         /* keeps proportions */
+  max-width: 600px;                  /* adjustable */
+  height: auto;                      /* keeps proportions */
   border-radius: 10px;
   margin-top: 1.5rem;
 }
 
+/* ===== media (images/video with hover overlay) ===== */
 .media {
-  position: relative;          /* lets the overlay sit on top of the media */
+  position: relative;                /* lets the overlay sit on top of the media */
   width: fit-content;
   max-width: 100%;
   margin-top: 1.5rem;
   border-radius: 10px;
-  overflow: hidden;            /* clips the overlay to the rounded corners */
+  overflow: hidden;                  /* clips the overlay to the rounded corners */
+  isolation: isolate;                /* CROSS-BROWSER: makes rounded-corner clipping work with transforms/opacity */
 }
 
 .media img,
@@ -271,7 +299,7 @@ nav a.active { background: var(--accent); color: var(--bg); }
 
 .media-overlay {
   position: absolute;
-  inset: 0;                    /* stretches to cover the whole image/video */
+  inset: 0;                          /* stretches to cover the whole image/video */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -283,38 +311,56 @@ nav a.active { background: var(--accent); color: var(--bg); }
   transition: opacity 0.25s ease;
 }
 
-.media:hover .media-overlay {
+.media:hover .media-overlay,
+.media:focus-within .media-overlay {  /* CROSS-BROWSER: keyboard users can reveal it too */
   opacity: 1;
 }
 
 .media-overlay p {
   margin: 0;
-  color: #fff;                 /* overrides the card text colour if the media is inside .item */
+  color: #fff;                       /* overrides the card text colour if the media is inside .item */
+}
+
+/* CROSS-BROWSER: touchscreens (Chrome on Android, iOS) have no hover, so the caption
+   would never appear. Show it as a caption strip along the bottom instead. */
+@media (hover: none) {
+  .media-overlay {
+    inset: auto 0 0 0;
+    opacity: 1;
+    padding: .6rem .9rem;
+    font-size: .9rem;
+    background: rgba(0, 0, 0, 0.65);
+  }
 }
 
 /* ===== carousel ===== */
 .carousel {
-  position: relative;              /* anchors the arrow buttons */
+  position: relative;                /* anchors the arrow buttons */
   width: 600px;
   max-width: 100%;
   margin-top: 1rem;
 }
+
 .carousel > input {
   position: absolute;
   opacity: 0;
   width: 1px;
   height: 1px;
+  -webkit-appearance: none;          /* CROSS-BROWSER: no stray radio dots */
+  appearance: none;
   pointer-events: none;
 }
 
 .carousel-viewport {
   overflow: hidden;
   border-radius: 10px;
+  isolation: isolate;                /* CROSS-BROWSER: keeps rounded corners when the track slides */
 }
 
 .carousel-track {
   display: flex;
   transition: transform 0.4s ease;
+  will-change: transform;
 }
 
 /* each slide fills the viewport */
@@ -347,7 +393,7 @@ nav a.active { background: var(--accent); color: var(--bg); }
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  z-index: 2;                      /* sits above the hover overlay */
+  z-index: 2;                        /* sits above the hover overlay */
   display: grid;
   place-items: center;
   width: 2.25rem;
@@ -358,6 +404,7 @@ nav a.active { background: var(--accent); color: var(--bg); }
   font-size: 1.4rem;
   line-height: 1;
   cursor: pointer;
+  -webkit-user-select: none;         /* CROSS-BROWSER: Safari still needs the prefix */
   user-select: none;
 }
 .carousel-btn:hover { background: rgba(0, 0, 0, 0.8); }
@@ -370,38 +417,34 @@ nav a.active { background: var(--accent); color: var(--bg); }
   outline-offset: 3px;
 }
 
+/* respect people who turn animations off in their OS settings */
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track,
+  .media-overlay,
+  .page.active,
+  footer a { transition: none; animation: none; }
+}
+
 /* ===== video stuff ===== */
-.item > .video-slide {
-  width: 100%;          /* fill the card, overriding fit-content from .media */
-  max-width: none;      /* remove any size cap */
-  margin-top: 1rem;
-}
-
-.item > .video-slide iframe {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9; /* keeps the height proportional */
-  border: 0;
-}
-
-.item > .video-slide iframe {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9; /* keeps the height proportional */
-  border: 0;
-}
+/* merged: this was split across several duplicate blocks */
 .item > .video-slide {
   position: relative;
-  aspect-ratio: 16 / 9;     /* the frame shape you want */
+  width: 100%;                       /* fill the card, overriding fit-content from .media */
+  max-width: none;                   /* remove any size cap */
+  margin-top: 1rem;
+  aspect-ratio: 16 / 9;              /* the frame shape you want */
   overflow: hidden;
+  isolation: isolate;                /* CROSS-BROWSER: clip the scaled iframe to the rounded corners */
 }
 
 .item > .video-slide iframe {
   position: absolute;
   top: 50%;
   left: 50%;
+  display: block;
   width: 100%;
   height: 100%;
+  border: 0;
   transform: translate(-50%, -50%) scale(2.0);  /* raise until the bars disappear */
 }
 
@@ -421,7 +464,7 @@ footer a {
   background: var(--accent);
   text-decoration: none;
   padding: .4rem .9rem;
-  border-radius: 999px;   /* makes bubble shape */
+  border-radius: 999px;              /* makes bubble shape */
   transition: transform .15s ease, opacity .15s ease;
 }
 
